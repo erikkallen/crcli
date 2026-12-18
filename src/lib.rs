@@ -364,7 +364,7 @@ pub const ALGO_LIST: [CrcType; 101] = [
     },
     CrcType {
         algo_name: "CRC16_TMS37157",
-        crc_func: CRC::crc16tms13157,
+        crc_func: CRC::crc16tms37157,
     },
     CrcType {
         algo_name: "CRC16_UMTS",
