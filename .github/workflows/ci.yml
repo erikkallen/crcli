@@ -1,4 +1,6 @@
-on: push
+on:
+  push:
+  pull_request:
 
 name: Continuous integration
 
@@ -11,32 +13,24 @@ jobs:
           - stable
           - beta
           - nightly
-          - 1.87.0  # MSRV (crc-any 3.0 requires >= 1.87)
+          - 1.87.0  # MSRV (crc-any 3.1 requires >= 1.87)
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
-      - uses: actions-rs/toolchain@v1
+      - uses: dtolnay/rust-toolchain@master
         with:
-          profile: minimal
           toolchain: ${{ matrix.rust }}
-          override: true
           components: rustfmt, clippy
 
-      - uses: actions-rs/cargo@v1
-        with:
-          command: build
+      - name: Build
+        run: cargo build
 
-      - uses: actions-rs/cargo@v1
-        with:
-          command: test
+      - name: Test
+        run: cargo test
 
-      - uses: actions-rs/cargo@v1
-        with:
-          command: fmt
-          args: --all -- --check
+      - name: Check formatting
+        run: cargo fmt --all -- --check
 
-      - uses: actions-rs/cargo@v1
-        with:
-          command: clippy
-          args: -- -D warnings
+      - name: Clippy
+        run: cargo clippy -- -D warnings
